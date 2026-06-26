@@ -642,18 +642,6 @@ fi
         blue "AI features unlocked and AIUnit.apk updated." 
     fi
 
-if [[ -f devices/common/xeutoolbox.zip ]] && [[ $base_android_version -lt 15 ]] && [[ ${portIsColorOSGlobal} != true ]]; then
-    blue "Integrated Xiami EU xeutoolbox"
-    
-    # Inject SELinux contexts and permissions
-    echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/config/system_ext_file_contexts
-    echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/system_ext/etc/selinux/system_ext_file_contexts
-    echo "(allow init toolbox_exec (file ((execute_no_trans))))" >> build/portrom/images/system_ext/etc/selinux/system_ext_sepolicy.cil
-    
-    # Extract the toolbox into the port directory
-    unzip -o devices/common/xeutoolbox.zip -d build/portrom/images/
-
-elif [[ $base_android_version -lt 15 ]]; then
     targetGallery=$(find build/portrom/images/ -name "OppoGallery2.apk")
     
     if [[ -f $targetGallery ]]; then
@@ -665,13 +653,12 @@ elif [[ $base_android_version -lt 15 ]]; then
         # Decompile Gallery
         java -jar bin/apktool/APKEditor.jar d -f -i $targetGallery -o tmp/Gallery $extra_args
         
-        # Spoof API level to 35 (Android 15) to force unlock AI capabilities
-        python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x23" 
+        # Spoof API level to 34 (Android 14) to force unlock AI capabilities
+        python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x22" 
         
         # Recompile directly back into the ROM folder
         java -jar bin/apktool/APKEditor.jar b -f -i tmp/Gallery -o $targetGallery $extra_args
     fi
-fi
     
 
 targetSettings=$(find build/portrom/images/ -name "Settings.apk")
