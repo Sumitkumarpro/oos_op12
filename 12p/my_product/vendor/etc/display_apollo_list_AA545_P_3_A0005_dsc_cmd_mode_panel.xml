@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 /*
- ** Copyright (C) 2008-2020,     Oplus Holdings Corp.,     Ltd.
+ ** Copyright (C) 2008-2020, Oplus Holdings Corp., Ltd.
  ** All rights reserved.
  ** FileName: - display_apollo_list.xml
  ** Description:
@@ -9,16 +9,16 @@
  ** Date : 2020/08/07 15:10
  ** Author: ChenYongxing@MULTIMEDIA.DISPLAY.SERVICE
  **
- ** <author>                 <data>  <version > <desc>
+ ** <author>                     <data>      <version >     <desc>
  ** August(yongxingchen)       2020/08/07      1.0    build this moudle
 */
 -->
 
 <filter-conf>
-    <version>20250731</version>
+    <version>20231121</version>
     <isOpen>1</isOpen>
     <filter-name>display_apollo_list</filter-name>
-  <Levels apollo="primary" range="18431" region_min="12" region_max="1302">
+    <Levels apollo="primary" range="18431" region_min="12" region_max="1302">
     <Level>0,0,0,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000</Level>
     <Level>1,0,0,1.00000,1.00000,1.00000,1.00000,1.00000,1.00000</Level>
     <Level>2,1,1,0.99458,0.99458,0.99458,0.98918,0.98918,0.98918</Level>

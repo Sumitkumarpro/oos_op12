@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <root>
     <!-- add for RUS brightness configurations. -->
-    <version>20250506</version>
+    <version>20231121</version>
 
     <!-- add for lux tables mode.  -->
     <lux_table_mode>37</lux_table_mode>
@@ -10,7 +10,7 @@
     <hbm_lux_table_mode>37</hbm_lux_table_mode>
 
     <!-- add for brightness level of nit look up tables.  -->
-    <brightness_table max="18431" min = "12" >
+    <brightness_table max="18431" min="12">
         <level>0,0,1.8924019,1</level>
         <level>1,1,1.9352555,1</level>
         <level>2,2,1.9365533,1</level>
