@@ -593,7 +593,7 @@ if [[ $ota_patched == "false" ]];then
 fi
 
 
-    EXTENDED_MODELS=("RMX3842" "RMX3842IN" "RE5C84L1" "CPH2581" "CPH2487" "RMX3843" "RMX3840" "RMX3840IN" "PLK110")
+    EXTENDED_MODELS=("RMX3842" "RMX3842IN" "RE5C84L1" "CPH2573IN" "CPH2573" "CPH2487" "RMX3843" "RMX3840" "RMX3840IN" "PLK110")
 
     targetAIUnit=$(find build/portrom/images/ -name "AIUnit.apk")
     MODEL=PLG110
@@ -694,7 +694,7 @@ if [[ $port_android_version -ge 16 ]];then
 fi
 
 #Oneplus 15 Modify system launcher to fix home screen setting (putting previous version)
-cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
+#cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
 
 targetOplusLauncher=$(find build/portrom/images/ -name "OplusLauncher.apk")
 
@@ -833,18 +833,15 @@ cp -rf 12p/my_product/etc/permissions/oplus.features.connectivity.xml build/port
 cp -rf 12p/my_product/etc/permissions/oplus.product.feature_audio_v.xml build/portrom/images/my_product/etc/permissions/
 cp -rf 12p/my_product/etc/permissions/oplus.product.feature_multimedia_unique.xml build/portrom/images/my_product/etc/permissions/
 cp -rf 12p/my_product/etc/permissions/oplus.product.features_gameeco_common.xml build/portrom/images/my_product/etc/permissions/
-cp -rf 12p/my_product/overlay/android_framework_res_overlay.display.product.24831.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/android_framework_res_overlay.product.24831.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/aon.frameworkres.overlay.product.apk build/portrom/images/my_product/overlay/
+cp -rf 12p/my_product/overlay/android_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
+cp -rf 12p/my_product/overlay/android_framework_res_overlay.product.22877.apk build/portrom/images/my_product/overlay/
 cp -rf 12p/my_product/overlay/aon_framework_res_overlay.display.product.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/oplus_framework_res_overlay.display.product.24831.apk build/portrom/images/my_product/overlay/
+cp -rf 12p/my_product/overlay/oplus_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
 cp -rf 12p/my_product/vendor/etc/display_apollo_list.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA601_P_7_A0020_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_apollo_list_AD296_P_3_A0020_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
+cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA545_P_3_A0005_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/my_product/vendor/etc/display_brightness_app_list.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/my_product/vendor/etc/display_brightness_config_BOEAB727.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/my_product/vendor/etc/display_brightness_config_P_3.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_brightness_config_P_7.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/my_product/vendor/etc/display_brightness_config_TMAB727.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/my_product/vendor/etc/multimedia_display_feature_config.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/system/etc/audio_effects.xml build/portrom/images/system/system/etc/
@@ -1332,13 +1329,6 @@ if [[ -d "$sourceAONService" ]]; then
         cp -rfv $sourceAONService build/portrom/images/my_product/app/
     fi
 fi
-
-#if [[ $(cat build/baserom/images/my_product/build.prop | grep "ro.oplus.audio.effect.type" | cut -d "=" -f 2) == "dolby" ]] ;then
-#   blue "Fix Dolby + App Specific volume adjustment for SM8250/SM8350"
-#   #cp $source_dolby_lib build/portrom/images/system_ext/lib64/
-#    cp build/baserom/images/my_product/etc/permissions/oplus.product.features_dolby_stereo.xml build/portrom/images/my_product/etc/permissions/oplus.product.features_dolby_stereo.xml
-#    unzip -o 12p/common/dolby_fix.zip -d build/portrom/images/ 
-#fi
 
 #Unlock animated posts for your Moments feed.
 cp -rf build/portrom/images/system_ext/etc/Multimedia_Daemon_List.xml  tmp/
