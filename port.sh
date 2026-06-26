@@ -658,6 +658,7 @@ fi
         
         # Recompile directly back into the ROM folder
         java -jar bin/apktool/APKEditor.jar b -f -i tmp/Gallery -o $targetGallery $extra_args
+        blue "AI Editor Unlocked successfully." 
     fi
     
 
