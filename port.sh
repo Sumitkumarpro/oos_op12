@@ -653,8 +653,8 @@ fi
         # Decompile Gallery
         java -jar bin/apktool/APKEditor.jar d -f -i $targetGallery -o tmp/Gallery $extra_args
         
-        # Spoof API level to 34 (Android 14) to force unlock AI capabilities
-        python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x22" 
+        # Spoof API level to 35 (Android 15) to force unlock AI capabilities
+        python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x23" 
         
         # Recompile directly back into the ROM folder
         java -jar bin/apktool/APKEditor.jar b -f -i tmp/Gallery -o $targetGallery $extra_args
