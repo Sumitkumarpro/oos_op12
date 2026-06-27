@@ -642,30 +642,30 @@ fi
         blue "AI features unlocked and AIUnit.apk updated." 
     fi
 
-    if [[ -f devices/common/xeutoolbox.zip ]] && [[ ${portIsColorOSGlobal} != true ]];then
-    blue "Integrated Xiami EU xeutoolbox"
+   # if [[ -f devices/common/xeutoolbox.zip ]] && [[ ${portIsColorOSGlobal} != true ]];then
+   # blue "Integrated Xiami EU xeutoolbox"
     # this causes OOS/Cos 16.0.1 boot into bootloader
     #python3 bin/insert_selinux_policy.py build/portrom/images/system_ext/etc/selinux/system_ext_sepolicy.cil --config ${work_dir}/devices/common/xeu_toolbox_policy.json
     #echo "/system_ext/xbin/xeu_toolbox  u:object_r:xeu_toolbox_exec:s0" >> build/portrom/images/system_ext/etc/selinux/system_ext_file_contexts
     
-    echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/config/system_ext_file_contexts
-    echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/system_ext/etc/selinux/system_ext_file_contexts
-    echo "(allow init toolbox_exec (file ((execute_no_trans))))" >> build/portrom/images/system_ext/etc/selinux/system_ext_sepolicy.cil
-    unzip -o devices/common/xeutoolbox.zip -d build/portrom/images/
-    blue "xeutoolbox Added"
-    fi
+  #  echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/config/system_ext_file_contexts
+  #  echo "/system_ext/xbin/xeu_toolbox  u:object_r:toolbox_exec:s0" >> build/portrom/images/system_ext/etc/selinux/system_ext_file_contexts
+  #  echo "(allow init toolbox_exec (file ((execute_no_trans))))" >> build/portrom/images/system_ext/etc/selinux/system_ext_sepolicy.cil
+  #  unzip -o devices/common/xeutoolbox.zip -d build/portrom/images/
+  #  blue "xeutoolbox Added"
+  #  fi
 
- #   targetGallery=$(find build/portrom/images/ -name "OppoGallery2.apk")
+    targetGallery=$(find build/portrom/images/ -name "OppoGallery2.apk")
     
-   # if [[ -f $targetGallery ]]; then
-   #     blue "Unlock AI Editor"
-   #     cp -rf $targetGallery tmp/$(basename $targetGallery).bak
-   #     java -jar bin/apktool/APKEditor.jar d -f -i $targetGallery -o tmp/Gallery $extra_args
-  #     # Spoof API level to 35 (Android 15) to force unlock AI capabilities
-  #      python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x23" 
-  #      java -jar bin/apktool/APKEditor.jar b -f -i tmp/Gallery -o $targetGallery $extra_args
- #       blue "AI Editor Unlocked successfully." 
-#    fi
+    if [[ -f $targetGallery ]]; then
+        blue "Unlock AI Editor"
+        cp -rf $targetGallery tmp/$(basename $targetGallery).bak
+        java -jar bin/apktool/APKEditor.jar d -f -i $targetGallery -o tmp/Gallery $extra_args
+       # Spoof API level to 34 (Android 14) to force unlock AI capabilities
+        python3 bin/patchmethod_v2.py -d tmp/Gallery -k "const-string.*\"ro.product.first_api_level\"" -hook "     const/16 reg, 0x22" 
+        java -jar bin/apktool/APKEditor.jar b -f -i tmp/Gallery -o $targetGallery $extra_args
+        blue "AI Editor Unlocked successfully." 
+    fi
     
 
 targetSettings=$(find build/portrom/images/ -name "Settings.apk")
