@@ -832,12 +832,15 @@ cp -rf 12p/my_product/overlay/android_framework_res_overlay.product.22877.apk bu
 cp -rf 12p/my_product/overlay/aon_framework_res_overlay.display.product.apk build/portrom/images/my_product/overlay/
 cp -rf 12p/my_product/overlay/oplus_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
 cp -rf 12p/my_product/vendor/etc/display_apollo_list.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA545_P_3_A0005_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_brightness_app_list.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_brightness_config_BOEAB727.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_brightness_config_P_3.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/display_brightness_config_TMAB727.xml build/portrom/images/my_product/vendor/etc/
-cp -rf 12p/my_product/vendor/etc/multimedia_display_feature_config.xml build/portrom/images/my_product/vendor/etc/
+# Fix Auto brightness
+rm -rf build/portrom/images/my_product/vendor/etc/*
+cp -rf build/baserom/images/my_product/vendor/etc/* build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA545_P_3_A0005_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_brightness_app_list.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_brightness_config_BOEAB727.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_brightness_config_P_3.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_brightness_config_TMAB727.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/multimedia_display_feature_config.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/system/etc/audio_effects.xml build/portrom/images/system/system/etc/
 
 #cp -rf build/baserom/images/my_product/vendor/* build/portrom/images/my_product/vendor/
