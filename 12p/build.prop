@@ -1,4 +1,32 @@
 # Properties from stockrom
+ro.product.oplus.wlan.ko=/vendor/lib/modules/qca_cld3_wlan.ko
+persist.vendor.ims.disableADBLogs=0
+persist.vendor.ims.disableDebugLogs=0
+persist.vendor.ims.disableQXDMLogs=0
+persist.vendor.ims.disableIMSLogs=0
+persist.vendor.ims.rtp.enableqxdm=15
+persist.vendor.ims.vt.enableadb=3
+persist.vendor.ims.loglevel=255
+persist.ims.disableADBLogs=0
+persist.ims.disableDebugLogs=0
+persist.ims.disableQXDMLogs=0
+persist.ims.disableIMSLogs=0
+persist.bluetooth.enable_dynamic_absvol=true
+persist.sys.oplus.bt.binaural_record=true
+persist.bluetooth.bluetooth_asd_enable=true
+persist.sys.bluetooth.phone.offset=-2
+persist.sys.bluetooth.rssi_distance.balanced=true
+persist.sys.bluetooth.phone.balanced.offset=-5
+persist.vendor.service.bt.adv_audio_mask=0
+persist.sys.oplus.bt.ble_scan_optimization=true
+persist.vendor.service.bdroid.ssrlvl=3
+persist.bluetooth.spatial_audio_support=true
+persist.sys.oplus.disable_gms_enableble=true
+persist.sys.oplus.wlan.atpc.qcom_use_iw=true
+persist.sys.wifi.channel.version=37
+persist.vendor.bluetooth.3rd.lhdcv5.support=true
+persist.vendor.bluetooth.3rd.lhdcv3.support=true
+persist.bluetooth.allow.bindtimeout.upload=true
 persist.oplus.software.audio.right_volume_key=true
 ro.vendor.dolby.dax.version=DAX3_3.8.5.20_r1
 ro.vendor.dolby.model=PAFM00
@@ -9,7 +37,6 @@ ro.oplus.audio.dolby_multi_config=true
 persist.vendor.audio_hal.dsp_bit_width_enforce_mode=24
 ro.oplus.audio.effect.type=dolby
 ro.oplus.audio.notsupport.audioscence=1
-persist.vendor.service.bt.adv_audio_mask=0
 persist.bluetooth.smart_audio.feature_mask=0x07DA
 ro.oplus.audio.speaker_clean=true
 ro.oplus.audio.ring_output_setting_support=true
@@ -63,6 +90,9 @@ ro.density.screenzoom.fdh=380,420,440,480,540
 ro.density.screenzoom.qdh=476,560,588,612,666
 ro.oplus.display.density.screenzoom.fdh=380,420,440,480,540
 ro.oplus.display.density.screenzoom.qdh=476,560,588,612,666
+persist.oplus.display.vrr=1
+ro.oplus.display.rc.size=95,95,95,95
+ro.oplus.display.screen.heteromorphism=0,0:220,124
 ro.oplus.display.screenhole.positon=511,33:569,91
 ro.lcd.display.screen.underlightsensor.region=810,26,854,70
 ro.oplus.lcd.display.screen.underlightsensor.region=810,26,854,70
@@ -76,16 +106,16 @@ ro.lcd.backlight.samsung_tenbit=10,148,10,48,75,141,234,367,571,712,1023
 
 # Animation
 persist.sys.oplus.anim_level=2
+#ro.oplus.gaussianlevel=3
 
-# Enable Wide Color Gamut (WCG)
-ro.surface_flinger.has_HDR_display=true
-ro.surface_flinger.has_wide_color_display=true
-vendor.display.color_mode_native=1
-vendor.display.color_mode_dci_p3=1
-vendor.display.color_mode_bt2020=1
-vendor.display.color_mode_srgb=1
-vendor.display.enable_sdr_wcg=1
-vendor.display.force_color_mode_bt2020=1
-vendor.display.force_color_mode_dci_p3=1
-vendor.display.force_color_mode_native=1
-vendor.display.enable_display_color_boost=1
+# CWB (Color Warmth Balance)
+persist.oplus.display.cwb.status=1
+ro.vendor.oplus.display.cwb.display_id=0
+ro.vendor.oplus.display.cwb.postprocess=1
+ro.vendor.oplus.display.cwb.roi=1
+ro.vendor.oplus.display.cwb.aod_forbidden=1
+ro.vendor.oplus.display.cwb.fod_forbidden=1
+
+# --- Refresh Rate (Fixed 60 / 90 / 120 Hz Support) ---
+persist.sys.peak_refresh_rate=120
+ro.vendor.display.supported_refresh_rates=60,90,120
