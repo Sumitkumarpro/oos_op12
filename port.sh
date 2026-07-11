@@ -827,14 +827,14 @@ cp -rf 12p/my_product/etc/permissions/oplus.features.connectivity.xml build/port
 cp -rf 12p/my_product/etc/permissions/oplus.product.feature_audio_v.xml build/portrom/images/my_product/etc/permissions/
 cp -rf 12p/my_product/etc/permissions/oplus.product.feature_multimedia_unique.xml build/portrom/images/my_product/etc/permissions/
 cp -rf 12p/my_product/etc/permissions/oplus.product.features_gameeco_common.xml build/portrom/images/my_product/etc/permissions/
-cp -rf 12p/my_product/overlay/android_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/android_framework_res_overlay.product.22877.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/aon_framework_res_overlay.display.product.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/overlay/oplus_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
-cp -rf 12p/my_product/vendor/etc/display_apollo_list.xml build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/overlay/android_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
+#cp -rf 12p/my_product/overlay/android_framework_res_overlay.product.22877.apk build/portrom/images/my_product/overlay/
+#cp -rf 12p/my_product/overlay/aon_framework_res_overlay.display.product.apk build/portrom/images/my_product/overlay/
+#cp -rf 12p/my_product/overlay/oplus_framework_res_overlay.display.product.22877.apk build/portrom/images/my_product/overlay/
 # Fix Auto brightness
 rm -rf build/portrom/images/my_product/vendor/etc/*
 cp -rf build/baserom/images/my_product/vendor/etc/* build/portrom/images/my_product/vendor/etc/
+#cp -rf 12p/my_product/vendor/etc/display_apollo_list.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA545_P_3_A0005_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/display_brightness_app_list.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/display_brightness_config_BOEAB727.xml build/portrom/images/my_product/vendor/etc/
@@ -844,10 +844,10 @@ cp -rf build/baserom/images/my_product/vendor/etc/* build/portrom/images/my_prod
 cp -rf 12p/system/etc/audio_effects.xml build/portrom/images/system/system/etc/
 
 #cp -rf build/baserom/images/my_product/vendor/* build/portrom/images/my_product/vendor/
-#rm -rf  build/portrom/images/my_product/overlay/*display*[0-9]*.apk
-#for overlay in $(find build/baserom/images/ -type f -name "*${base_my_product_type}*".apk);do
-#    cp -rf $overlay build/portrom/images/my_product/overlay/
-#done
+rm -rf  build/portrom/images/my_product/overlay/*display*[0-9]*.apk
+for overlay in $(find build/baserom/images/ -type f -name "*${base_my_product_type}*".apk);do
+    cp -rf $overlay build/portrom/images/my_product/overlay/
+done
 
 blue "Modifying build.prop"
 
