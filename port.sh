@@ -776,7 +776,7 @@ debloat_apps=(
     "Videos_del" "YTMusic" "Drive_del" "YouTube" "GoogleWallet" "CloudService" 
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
-    "TasWallet" "BeaconLink" "CarLink"
+    "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace"
 )
 
 # Apps to keep
@@ -807,6 +807,8 @@ rm -rf build/portrom/images/product/recovery-from-boot.p
 #rm -rf build/portrom/images/my_product/res/*
 cp -rf build/baserom/images/my_product/res/* build/portrom/images/my_product/res/
 cp -rf build/portrom/images/my_product/res/audio/haptic_ringtone/output122HZ/* build/portrom/images/my_stock/media/audio/
+#Fix for 13S
+cp -rf build/portrom/images/my_product/res/audio/haptic_ringtone/output162HZ/* build/portrom/images/my_stock/media/audio/
 
 # Modify PORT ROM Current
 cp -rf build/baserom/images/my_product/etc/permissions/*.xml build/portrom/images/my_product/etc/permissions/
