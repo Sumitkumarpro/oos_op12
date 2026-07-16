@@ -836,6 +836,8 @@ cp -rf 12p/my_product/etc/permissions/oplus.product.features_gameeco_common.xml 
 # Fix Auto brightness
 rm -rf build/portrom/images/my_product/vendor/etc/*
 cp -rf build/baserom/images/my_product/vendor/etc/* build/portrom/images/my_product/vendor/etc/
+rm -rf build/portrom/images/my_product/etc/fusionlight_profile
+cp -rf build/baserom/images/my_product/etc/fusionlight_profile build/portrom/images/my_product/etc/
 #cp -rf 12p/my_product/vendor/etc/display_apollo_list.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/display_apollo_list_AA545_P_3_A0005_dsc_cmd_mode_panel.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/display_brightness_app_list.xml build/portrom/images/my_product/vendor/etc/
