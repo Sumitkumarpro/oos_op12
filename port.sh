@@ -776,19 +776,20 @@ debloat_apps=(
     "Videos_del" "YTMusic" "Drive_del" "YouTube" "GoogleWallet" "CloudService" 
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
-    "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace"
+    "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace" "Gemini" "AndroidAutoStub"
+    "GoogleContacts" "GoogleDialer" "Messages" 
 )
 
 # Apps to keep
-#kept_apps=("OppoNote2" "OppoWeather2")
+kept_apps=("OppoNote2" "OppoWeather2" "OppoTranslation")
 
 # Remove del-app directories
-#find build/portrom/images/ -maxdepth 3 -path "*/del-app/*" -type d 2>/dev/null | while read delapp; do
-#    app_name=$(basename "$delapp")
-#    if [[ ! " ${kept_apps[@]} " =~ " ${app_name} " ]]; then
-#        rm -rfv "$delapp"
-#    fi
-#done
+find build/portrom/images/ -maxdepth 3 -path "*/del-app/*" -type d 2>/dev/null | while read delapp; do
+    app_name=$(basename "$delapp")
+    if [[ ! " ${kept_apps[@]} " =~ " ${app_name} " ]]; then
+        rm -rfv "$delapp"
+    fi
+done
 
 # Remove specific apps
 for app in "${debloat_apps[@]}"; do
