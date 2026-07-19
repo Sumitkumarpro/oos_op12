@@ -777,7 +777,7 @@ debloat_apps=(
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
     "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace" "Gemini" "AndroidAutoStub"
-    "GoogleContacts" "GoogleDialer" "Messages" 
+    "GoogleContacts" "GoogleDialer" "Messages" "GoogleFiles"
 )
 
 # Apps to keep
@@ -847,6 +847,11 @@ cp -rf build/baserom/images/my_product/etc/fusionlight_profile build/portrom/ima
 #cp -rf 12p/my_product/vendor/etc/display_brightness_config_TMAB727.xml build/portrom/images/my_product/vendor/etc/
 #cp -rf 12p/my_product/vendor/etc/multimedia_display_feature_config.xml build/portrom/images/my_product/vendor/etc/
 cp -rf 12p/system/etc/audio_effects.xml build/portrom/images/system/system/etc/
+
+#Add Stock camera + Beauty Filter
+cp -rf build/baserom/images/my_product/app/OplusCamera build/portrom/images/my_product/app/OplusCamera
+rm -rf build/portrom/images/my_product/etc/camera
+cp -rf build/baserom/images/my_product/etc/camera build/portrom/images/my_product/etc/
 
 #cp -rf build/baserom/images/my_product/vendor/* build/portrom/images/my_product/vendor/
 rm -rf  build/portrom/images/my_product/overlay/*display*[0-9]*.apk
