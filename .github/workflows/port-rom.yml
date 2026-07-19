@@ -17,7 +17,6 @@ on:
         type: string
         default: 'latest'
 
-# === ADD THIS: Set permissions for the workflow ===
 permissions:
   contents: write
   actions: write
@@ -47,13 +46,13 @@ jobs:
           haskell: true
           large-packages: false
           swap-storage: true
-      
+       
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
           submodules: true
           fetch-depth: 1
-      
+       
       - name: Setup Build Environment
         run: |
           echo "Setting up build environment..."
@@ -84,10 +83,7 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          # Upgrade pip first
           python3 -m pip install --upgrade pip setuptools wheel
-          
-          # Install required packages with correct names
           python3 -m pip install \
             backports.lzma \
             cryptography \
@@ -107,60 +103,42 @@ jobs:
       - name: Setup Repository Tools and Permissions
         run: |
           echo "Setting up tools and permissions..."
-          
-          # Make scripts executable
           chmod +x port.sh
           chmod +x setup.sh 2>/dev/null || true
           
-          # Make all binary files executable
           echo "Making binaries executable..."
           find bin/ -type f -exec chmod +x {} \; 2>/dev/null || true
           find otatools/bin/ -type f -exec chmod +x {} \; 2>/dev/null || true
           find tools/ -type f -exec chmod +x {} \; 2>/dev/null || true
           
-          # Specific fix for payload_dumper
           echo "Fixing payload_dumper permissions..."
           if [ -f "bin/Linux/x86_64/payload_dumper" ]; then
             chmod +x bin/Linux/x86_64/payload_dumper
-            echo "Fixed payload_dumper in bin/Linux/x86_64/"
           fi
           
           if [ -f "bin/payload_dumper" ]; then
             chmod +x bin/payload_dumper
-            echo "Fixed payload_dumper in bin/"
           fi
           
           if [ -f "otatools/bin/payload_dumper" ]; then
             chmod +x otatools/bin/payload_dumper
-            echo "Fixed payload_dumper in otatools/bin/"
           fi
           
-          # Make Python scripts executable
           find . -name "*.py" -exec chmod +x {} \; 2>/dev/null || true
           
-          # Check if apktool exists, if not download
           if [ ! -f "bin/apktool/APKEditor.jar" ]; then
             mkdir -p bin/apktool
             wget -O bin/apktool/APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.1/APKEditor-1.4.1.jar
           fi
           
-          # Download payload_dumper.py as fallback if not present
           if [ ! -f "bin/payload_dumper.py" ]; then
-            echo "Downloading payload_dumper.py as fallback..."
             wget -O bin/payload_dumper.py https://raw.githubusercontent.com/cyxx/extract_android_ota_payload/master/extract_android_ota_payload.py
             chmod +x bin/payload_dumper.py
           fi
-          
-          # Verify payload_dumper is now executable
-          echo "Verifying payload_dumper:"
-          ls -la bin/Linux/x86_64/payload_dumper 2>/dev/null || echo "payload_dumper not found in bin/Linux/x86_64/"
-          ls -la bin/payload_dumper 2>/dev/null || echo "payload_dumper not found in bin/"
-          ls -la otatools/bin/payload_dumper 2>/dev/null || echo "payload_dumper not found in otatools/bin/"
 
       - name: Test payload_dumper
         run: |
           echo "Testing payload_dumper..."
-          # Try to find and test payload_dumper
           if [ -f "bin/Linux/x86_64/payload_dumper" ]; then
             file bin/Linux/x86_64/payload_dumper
             ldd bin/Linux/x86_64/payload_dumper 2>/dev/null || echo "Dynamic dependencies check skipped"
@@ -179,13 +157,10 @@ jobs:
           echo "Base ROM: $BASE_URL"
           echo "Port ROM: $PORT_URL"
           
-          # Build command
           CMD="./port.sh \"$BASE_URL\" \"$PORT_URL\""
-          
           echo "Executing: $CMD"
           eval $CMD
           
-          # Find the generated ROM
           echo "Finding generated ROM..."
           ROM_FILE=$(find out/ -maxdepth 1 -name "*.zip" -type f 2>/dev/null | head -n 1)
           
@@ -200,10 +175,6 @@ jobs:
             ls -la "$ROM_FILE"
           else
             echo "No ROM found! Checking directory structure..."
-            ls -la out/ 2>/dev/null || echo "out/ directory not found"
-            find . -name "*.zip" -type f 2>/dev/null | head -10
-            echo "Checking build directory..."
-            ls -la build/ 2>/dev/null || echo "build/ directory not found"
             exit 1
           fi
 
@@ -212,47 +183,5 @@ jobs:
         with:
           username: ${{ secrets.MEGA_EMAIL }}
           password: ${{ secrets.MEGA_PASSWORD }}
-          file_path: "${__{ env.ROM_FILE }__}"
+          file_path: "${{ env.ROM_FILE }}"
           remote_path: "/OxygenOS_Ports"
-
-  cleanup:
-    name: Cleanup Old Artifacts
-    runs-on: ubuntu-22.04
-    needs: setup-and-port
-    if: ${{ always() && github.event_name == 'workflow_dispatch' }}
-    
-    steps:
-      - name: Delete Old Artifacts (keep last 5)
-        uses: actions/github-script@v6
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            
-            // Delete old artifacts
-            const artifacts = await github.rest.actions.listArtifactsForRepo({
-              owner,
-              repo
-            });
-            
-            // Sort by creation time and keep only latest 5
-            const sorted = artifacts.data.artifacts
-              .filter(a => a.name.startsWith('ported-rom-'))
-              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-            
-            const toDelete = sorted.slice(5);
-            for (const art of toDelete) {
-              console.log(`Deleting artifact: ${art.name}`);
-              await github.rest.actions.deleteArtifact({
-                owner,
-                repo,
-                artifact_id: art.id
-              });
-            }
-
-      - name: Clean Up Workspace
-        run: |
-          # Clean large files to free space
-          rm -rf build/baserom/images/ 2>/dev/null || true
-          rm -rf build/portrom/images/ 2>/dev/null || true
-          rm -rf tmp/ 2>/dev/null || true
-          echo "Workspace cleaned"
