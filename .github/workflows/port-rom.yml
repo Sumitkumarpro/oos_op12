@@ -207,71 +207,13 @@ jobs:
             exit 1
           fi
 
-      - name: Upload ROM as Artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload ROM to MEGA
+        uses: mwittrien/mega-upload-action@v2.0.0
         with:
-          name: ported-rom-${{ github.run_number }}
-          path: ${{ env.ROM_FILE }}
-          retention-days: 7
-
-      - name: Check if Release Exists
-        id: check-release
-        run: |
-          # Check if release with this tag already exists
-          if gh release view "${{ env.RELEASE_TAG }}" --repo ${{ github.repository }} 2>/dev/null; then
-            echo "release_exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "release_exists=false" >> $GITHUB_OUTPUT
-          fi
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Delete Existing Release
-        if: steps.check-release.outputs.release_exists == 'true'
-        run: |
-          echo "Deleting existing release: ${{ env.RELEASE_TAG }}"
-          gh release delete "${{ env.RELEASE_TAG }}" --repo ${{ github.repository }} --yes || true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: "ROM Build ${{ github.run_number }}"
-          tag_name: ${{ env.RELEASE_TAG }}
-          body: |
-            ## OxygenOS Port Build ${{ github.run_number }}
-            
-            ### Build Details
-            - **Base ROM**: `${{ env.BASE_URL }}`
-            - **Port ROM**: `${{ env.PORT_URL }}`
-            - **Build Date**: ${{ github.event.repository.updated_at }}
-            - **Run ID**: [#${{ github.run_number }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
-            
-            ### Flashing Instructions
-            ⚠️ **Warning**: Flashing custom ROMs can brick your device. Proceed at your own risk!
-            
-            1. Unlock bootloader
-            2. Boot into fastboot mode
-            3. Extract the ZIP file
-            4. Run the appropriate script:
-               - Windows: `windows_flash_script.bat`
-               - Linux/Mac: `./mac_linux_flash_script.sh`
-            
-            ### Credits
-            - @GTXLEGEND - Port script
-            - Original porting script by SUMIT
-            
-            ### ⚠️ Disclaimer
-            This is a custom ROM. Use at your own risk. The developers are not responsible for any damage to your device.
-          files: |
-            ${{ env.ROM_FILE }}
-          draft: false
-          prerelease: true
-          fail_on_unmatched_files: true
-          generate_release_notes: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          username: ${{ secrets.MEGA_EMAIL }}
+          password: ${{ secrets.MEGA_PASSWORD }}
+          file_path: "${__{ env.ROM_FILE }__}"
+          remote_path: "/OxygenOS_Ports"
 
   cleanup:
     name: Cleanup Old Artifacts
