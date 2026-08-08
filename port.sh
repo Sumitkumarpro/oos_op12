@@ -688,7 +688,7 @@ if [[ $port_android_version -ge 16 ]];then
 fi
 
 #Oneplus 15 Modify system launcher to fix home screen setting (putting previous version)
-cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
+#cp -rf devices/common/OplusLauncher.apk build/portrom/images/system_ext/priv-app/OplusLauncher/
 
 targetOplusLauncher=$(find build/portrom/images/ -name "OplusLauncher.apk")
 
@@ -777,11 +777,11 @@ debloat_apps=(
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
     "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace" "Gemini" "AndroidAutoStub"
-    "GoogleContacts" "GoogleDialer" "Messages" "GoogleFiles"
+    "GoogleContacts" "GoogleDialer" "Messages"
 )
 
 # Apps to keep
-kept_apps=("OppoNote2" "OppoWeather2" "OppoTranslation")
+kept_apps=("OppoNote2" "OppoWeather2" "OppoTranslation" "NewSoundRecorder" "OPWidget")
 
 # Remove del-app directories
 find build/portrom/images/ -maxdepth 3 -path "*/del-app/*" -type d 2>/dev/null | while read delapp; do
