@@ -105,8 +105,7 @@ persist.sys.feature.uhdr.support=true
 ro.lcd.backlight.samsung_tenbit=10,148,10,48,75,141,234,367,571,712,1023
 
 # Animation
-persist.sys.oplus.anim_level=2
-#ro.oplus.gaussianlevel=3
+#persist.sys.oplus.anim_level=2
 
 # CWB (Color Warmth Balance)
 persist.oplus.display.cwb.status=1
