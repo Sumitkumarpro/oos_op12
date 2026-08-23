@@ -11,7 +11,7 @@
     sudo apt upgrade
     sudo apt install git -y
     # Clone project
-    git clone https://github.com/blahajcoding/coloros_port.git
+    git clone https://github.com/sumitkumarpro/oos_op12.git
     cd coloros_port
     # Install dependencies
     ./setup.sh
