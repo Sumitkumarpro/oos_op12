@@ -337,8 +337,8 @@ port_android_sdk=$(< build/portrom/images/system/system/build.prop grep "ro.syst
 green "SDK Version: BASEROM: [SDK ${base_android_sdk}], PORTROM: [SDK ${port_android_sdk}]"
 
 # ROM Version
-base_rom_version=$(<  build/baserom/images/my_manifest/build.prop grep "ro.build.display.ota" | awk 'NR==1' | cut -d '=' -f 2 | cut -d "_" -f 2-)
-port_rom_version=$(<  build/portrom/images/my_manifest/build.prop grep "ro.build.display.ota" | awk 'NR==1' | cut -d '=' -f 2 | cut -d "_" -f 2-)
+base_rom_version=$(<  build/baserom/images/my_manifest/build.prop grep "ro.build.display.id" | awk 'NR==1' | cut -d '=' -f 2 | cut -d "_" -f 2-)
+port_rom_version=$(<  build/portrom/images/my_manifest/build.prop grep "ro.build.display.id" | awk 'NR==1' | cut -d '=' -f 2 | cut -d "_" -f 2-)
 green "ROM Version: BASEROM: [${base_rom_version}], PORTROM: [${port_rom_version}] "
 
 # Retrieving the ColorOS version number
