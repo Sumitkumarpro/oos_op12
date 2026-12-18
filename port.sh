@@ -897,6 +897,7 @@ for i in $(find build/portrom/images -type f -name "build.prop");do
     sed -i "s/persist.sys.radio.global_regionlock.allcheck=.*/persist.sys.radio.global_regionlock.allcheck=false/g" ${i}
     sed -i "s/ro.oplus.radio.checkservice=.*/ro.oplus.radio.checkservice=false/g" ${i}
     sed -i "s/persist.sys.oplus.anim_level=.*/persist.sys.oplus.anim_level=2/g" ${i}
+    sed -i "s/vendor.display.svi.config_path=.*/vendor.display.svi.config_path=/vendor/etc/SVIConfig_4095.xml/g" ${i}
     # Bluetooth Fix
     sed -i "s/persist.sys.oplus.bt.le_audio=.*/persist.sys.oplus.bt.le_audio=false/g" ${i}
     if [[ $portIsColorOSGlobal == true ]];then
