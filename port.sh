@@ -1112,7 +1112,7 @@ oplus_features=(
     "oplus.video.audio.volume.enhancement^视频音量增强" 
     "oplus.software.display.lux_small_debounce_expand_support"
     "oplus.hardware.display.no_bright_eyes_low_freq_strobe^低亮度屏闪"
-    "oplus.software.audio.super_volume_4x^400%超级音量"
+    #"oplus.software.audio.super_volume_4x^400%超级音量"
     "oplus.software.radio.networkless_sms_support"
     "com.oplus.location.car_phone_connection"
    "oplus.software.display.enhance_brightness_with_uidimming^LocalHDR"
