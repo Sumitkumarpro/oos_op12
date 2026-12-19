@@ -912,10 +912,10 @@ base_rom_density=$(grep "ro.sf.lcd_density" --include="*.prop" -r build/baserom/
 [ -z ${base_rom_density} ] && base_rom_density=480
 
 # brand require lowercase 
-if [[ ${base_vendor_brand,,} != ${port_vendor_brand,,} ]] && [[ $portIsColorOSGlobal == false ]];then
+#if [[ ${base_vendor_brand,,} != ${port_vendor_brand,,} ]] && [[ $portIsColorOSGlobal == false ]];then
     # Global ColorOS needs to be Oppo brand or stuck on 
-    sed -i "s/ro.oplus.image.system_ext.brand=.*/ro.oplus.image.system_ext.brand=${base_vendor_brand,,}/g" build/portrom/images/system_ext/etc/build.prop
-fi
+#    sed -i "s/ro.oplus.image.system_ext.brand=.*/ro.oplus.image.system_ext.brand=${base_vendor_brand,,}/g" build/portrom/images/system_ext/etc/build.prop
+#fi
 
 # Fix Bootloop
 if [[ -f build/baserom/images/my_product/etc/extension/sys_game_manager_config.json ]];then
