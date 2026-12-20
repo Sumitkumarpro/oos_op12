@@ -17,7 +17,7 @@ on:
         type: string
         default: 'latest'
 
-# === ADD THIS: Set permissions for the workflow ===
+# === Set permissions for the workflow ===
 permissions:
   contents: write
   actions: write
@@ -49,7 +49,7 @@ jobs:
           swap-storage: true
       
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 1
@@ -208,7 +208,7 @@ jobs:
           fi
 
       - name: Upload ROM as Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ported-rom-${{ github.run_number }}
           path: ${{ env.ROM_FILE }}
@@ -235,7 +235,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: "ROM Build ${{ github.run_number }}"
           tag_name: ${{ env.RELEASE_TAG }}
@@ -246,7 +246,7 @@ jobs:
             - **Base ROM**: `${{ env.BASE_URL }}`
             - **Port ROM**: `${{ env.PORT_URL }}`
             - **Build Date**: ${{ github.event.repository.updated_at }}
-            - **Run ID**: [#${{ github.run_number }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            - **Run ID**: #${{ github.run_number }}
             
             ### Flashing Instructions
             ⚠️ **Warning**: Flashing custom ROMs can brick your device. Proceed at your own risk!
@@ -281,36 +281,3 @@ jobs:
     
     steps:
       - name: Delete Old Artifacts (keep last 5)
-        uses: actions/github-script@v6
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            
-            // Delete old artifacts
-            const artifacts = await github.rest.actions.listArtifactsForRepo({
-              owner,
-              repo
-            });
-            
-            // Sort by creation time and keep only latest 5
-            const sorted = artifacts.data.artifacts
-              .filter(a => a.name.startsWith('ported-rom-'))
-              .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-            
-            const toDelete = sorted.slice(5);
-            for (const art of toDelete) {
-              console.log(`Deleting artifact: ${art.name}`);
-              await github.rest.actions.deleteArtifact({
-                owner,
-                repo,
-                artifact_id: art.id
-              });
-            }
-
-      - name: Clean Up Workspace
-        run: |
-          # Clean large files to free space
-          rm -rf build/baserom/images/ 2>/dev/null || true
-          rm -rf build/portrom/images/ 2>/dev/null || true
-          rm -rf tmp/ 2>/dev/null || true
-          echo "Workspace cleaned"
