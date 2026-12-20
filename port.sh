@@ -777,7 +777,7 @@ debloat_apps=(
     "ChildrenSpace" "KeKeMarket" "LinktoWindows" "OplusGames" "FinShellWallet"
     "Gamecenter" "OPCommunity" "OplusQuickGame" "OPPOStore" "Music" "KeKeOplusThemeStore-CN"
     "TasWallet" "BeaconLink" "CarLink" "Browser" "KeKeThemeSpace" "Gemini" "AndroidAutoStub"
-    "GoogleContacts" "GoogleDialer" "Messages"
+    "GoogleContacts" "GoogleDialer" "Messages" "GPay3"
 )
 
 # Apps to keep
